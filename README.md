@@ -24,6 +24,12 @@
   * [Scroll by pixel](#scroll-by-pixel)
   * [Scroll to the bottom](#scroll-to-the-bottom)
 - [Fetch browser resources](#fetch-browser-resources)
+- [What are browser instructions?](#what-are-browser-instructions)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Browser instructions are a feature of Oxylabs’ [<u> Web Scraper
 API</u>](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) solution and [<u>Web
@@ -38,6 +44,18 @@ third-party tools like Selenium or Puppeteer.
 Follow this guide to learn how to form browser instructions and see them
 applied when scraping popular e-commerce and travel aggregation
 websites.
+
+## What are browser instructions?
+
+Browser instructions are a browser instructions web scraping feature: a list of actions sent with a
+scraping request that tells the headless browser what to do on the page **before** the HTML is
+returned. Click a button, type into a field, scroll to trigger lazy loading, or wait for a specific
+element to appear — all expressed as JSON in the request payload.
+
+They exist because a lot of public data is not in the first response. It appears after a consent
+dialog is dismissed, a tab is opened or a list is scrolled. Instructions let you reach that state
+without running and maintaining a browser yourself. This repository shows the full instruction set,
+with working Python for both Web Unblocker and Web Scraper API.
 
 ## General tips
 
@@ -166,6 +184,8 @@ headers = {
     )
 }
 ```
+
+> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) instead; browser instructions work there too.
 
 ### Web Scraper API
 
@@ -552,3 +572,64 @@ to play around and see what works best for your target websites. As
 always, if you have any questions, don’t hesitate to contact our 24/7
 support team via [<u>live chat</u>](https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) or
 [<u>email</u>](mailto:support@oxylabs.io).
+
+## Practical use cases
+
+| Use case | Instructions involved |
+| --- | --- |
+| Lazy-loaded product grids | `scroll` to the bottom, then `wait_for_element` before the HTML is captured |
+| Content behind a consent or cookie dialog | `click` the accept button, then `wait` for the page to settle |
+| Search results for a term you supply | `input` the query, `click` the search button, `wait_for_element` on the results container |
+| Prices that appear only after a variant is chosen | `click` the size or colour option, then capture |
+| Multi-step flows | Chain clicks and waits so one request walks several states of the same page |
+| Debugging a blocked page | `fetch_resource` to see what the browser actually loaded, instead of guessing |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Do browser instructions work with both products?
+
+Yes. Both Web Unblocker and Web Scraper API accept them, and the sections above give a working
+example for each. The transport differs — a proxy header versus a payload field — but the
+instruction syntax is the same.
+
+### What happens if an element never appears?
+
+The instruction times out and the request returns what the browser had at that point. Prefer
+`wait_for_element` over a fixed `wait` wherever you can: it finishes as soon as the element is
+there, and fails loudly instead of silently returning an empty page.
+
+### Can I take a screenshot after the instructions run?
+
+Yes — ask for a PNG rather than HTML, and the screenshot reflects the page after every instruction
+has been executed.
+
+### Is there a limit to how many instructions one request can carry?
+
+Each instruction adds to the time the page is held open, so long chains cost more and time out more
+often. Keep a chain to the steps that actually change what is rendered.
+
+### Do I need my own headless browser for this?
+
+No. That is the point of the feature: the browser runs on the Oxylabs side, and you describe what it
+should do rather than operating it yourself.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+- [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
