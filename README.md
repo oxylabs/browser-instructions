@@ -32,7 +32,7 @@
 - [Contacts](#contacts)
 
 Browser instructions are a feature of Oxylabs’ [<u> Web Scraper
-API</u>](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) solution and [<u>Web
+API</u>](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) solution and [<u>Web
 Unblocker</u>](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877), allowing
 users to interact with a web page when using a headless browser mode. For
 instance, you can use Custom Browser Instructions with a headless browser to scroll down to the bottom
@@ -568,10 +568,7 @@ payload = {
 
 This article focuses on the basics of forming and using browser
 instructions with our Web Scraper API and Web Unblocker. So, take your time
-to play around and see what works best for your target websites. As
-always, if you have any questions, don’t hesitate to contact our 24/7
-support team via [<u>live chat</u>](https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) or
-[<u>email</u>](mailto:support@oxylabs.io).
+to play around and see what works best for your target websites.
 
 ## Practical use cases
 
