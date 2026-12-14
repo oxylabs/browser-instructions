@@ -4,7 +4,7 @@
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=browser-instructions&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
-  <a href="https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%93%9A_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
+  <a href="https://developers.oxylabs.io/products/web-unblocker/custom-browser-instructions?utm_source=github&utm_medium=referral&utm_content=browser-instructions&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%93%9A_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
   <a href="https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=browser-instructions&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%93%8A_Dashboard-2EA44F?style=for-the-badge" alt="Dashboard"></a>
   <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/%F0%9F%92%AC_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
@@ -34,8 +34,8 @@
 Browser instructions are a feature of Oxylabs’ [<u> Web Scraper
 API</u>](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) solution and [<u>Web
 Unblocker</u>](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877), allowing
-users to interact with a web page when using a headless browser mode. For
-instance, you can use Custom Browser Instructions with a headless browser to scroll down to the bottom
+users to interact with a web page while it is rendered in a browser. For
+instance, you can use Custom Browser Instructions to scroll down to the bottom
 of the page, click on a specific element, enter text into a specific
 field, and much more. As a result, your scraping operations will be
 better equipped to handle various page interactions without using
@@ -48,7 +48,7 @@ websites.
 ## What are browser instructions?
 
 Browser instructions are a browser instructions web scraping feature: a list of actions sent with a
-scraping request that tells the headless browser what to do on the page **before** the HTML is
+scraping request that tells the browser what to do on the page **before** the HTML is
 returned. Click a button, type into a field, scroll to trigger lazy loading, or wait for a specific
 element to appear — all expressed as JSON in the request payload.
 
@@ -62,7 +62,7 @@ with working Python for both Web Unblocker and Web Scraper API.
 Before writing custom browser instructions, you should explore your
 target web page and navigate through each step you want the browser to
 make. Take notice of any peculiarities, like longer loading times or
-unexpected page refreshes, that may affect how your headless browser sees
+unexpected page refreshes, that may affect how the browser sees
 the page and, thus, its ability to interact with desired elements.
 
 After sending a request to Web Scraper API or Web Unblocker, it’s best
@@ -70,7 +70,7 @@ to check the output for any interaction errors to make sure that every
 browser instruction was completed successfully. In cases where
 instructions fail, you may find it helpful to retrieve a [<u>PNG
 screenshot</u>](https://developers.oxylabs.io/products/web-scraper-api/features/js-rendering-and-browser-control?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877#png-screenshot)
-of the result, which will let you see what your headless browser is
+of the result, which will let you see what the browser is
 dealing with. For better control when handling failures, you can use the
 [<u>on_error</u>](https://developers.oxylabs.io/products/web-scraper-api/features/js-rendering-and-browser-control?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877#browser-instructions)
 parameter to specify whether browser instructions should be stopped
@@ -185,7 +185,7 @@ headers = {
 }
 ```
 
-> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) instead; browser instructions work there too.
+> **About this section:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877) instead.
 
 ### Web Scraper API
 
@@ -615,14 +615,17 @@ has been executed.
 Each instruction adds to the time the page is held open, so long chains cost more and time out more
 often. Keep a chain to the steps that actually change what is rendered.
 
-### Do I need my own headless browser for this?
+### Do I need to run my own browser for this?
 
 No. That is the point of the feature: the browser runs on the Oxylabs side, and you describe what it
-should do rather than operating it yourself.
+should do rather than operating it yourself. If you want direct control of a remote browser over CDP,
+Playwright or Puppeteer, that is a different product — see
+[Agent Browser](https://developers.oxylabs.io/products/agent-browser?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877).
 
 ## Learn more
 
-- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+- [Custom Browser Instructions — Web Unblocker](https://developers.oxylabs.io/products/web-unblocker/custom-browser-instructions?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
+- [JS Rendering & Browser Control — Web Scraper API](https://developers.oxylabs.io/products/web-scraper-api/features/js-rendering-and-browser-control?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
 - [Web Unblocker](https://oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
 - [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
 - [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=browser-instructions&groupid=877)
